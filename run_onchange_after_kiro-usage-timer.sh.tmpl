@@ -1,0 +1,8 @@
+#!/bin/bash
+# Enable the timer that refreshes the Kiro usage record for Omarchy's agents panel.
+# Reruns when the collector or the units change.
+# collector: {{ include "dot_local/bin/executable_omarchy-agent-usage-kiro" | sha256sum }}
+# service: {{ include "dot_config/systemd/user/omarchy-kiro-usage.service" | sha256sum }}
+# timer: {{ include "dot_config/systemd/user/omarchy-kiro-usage.timer" | sha256sum }}
+systemctl --user daemon-reload
+systemctl --user enable --now omarchy-kiro-usage.timer
